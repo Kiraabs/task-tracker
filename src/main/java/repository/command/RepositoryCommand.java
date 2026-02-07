@@ -2,7 +2,7 @@ package repository.command;
 
 import exception.RepositoryCommandException;
 
-public abstract class RepositoryCommand<T> {
+public abstract class RepositoryCommand {
     public void performExecute() {
         try {
             execute();
@@ -12,8 +12,4 @@ public abstract class RepositoryCommand<T> {
     }
 
     protected abstract void execute() throws RepositoryCommandException;
-
-    protected void onComplete(T result) {
-        System.out.println(result);
-    }
 }

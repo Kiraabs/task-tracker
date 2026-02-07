@@ -1,6 +1,7 @@
 import repository.command.*;
 
 void main(String[] args) {
+    args = new String[] {"show", "-id", "1"};
     if (args.length < 1) {
         System.out.println("Not enough args were passed");
     }

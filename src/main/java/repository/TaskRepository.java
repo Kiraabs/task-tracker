@@ -16,7 +16,7 @@ public enum TaskRepository {
     INSTANCE;
 
     private int indexer = 0;
-    private List<TaskModel> tasks;
+    private List<TaskModel> tasks = new ArrayList<>();
 
     TaskRepository() {
         restore();

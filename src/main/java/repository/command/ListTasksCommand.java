@@ -6,7 +6,7 @@ import repository.TaskRepository;
 
 import java.util.List;
 
-public class ListTasksCommand extends RepositoryCommand<List<TaskModel>> {
+public class ListTasksCommand extends RepositoryCallbackCommand<List<TaskModel>> {
     @Override
     public void execute() throws RepositoryCommandException {
         var list = TaskRepository.INSTANCE.list();

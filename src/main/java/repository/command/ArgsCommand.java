@@ -5,7 +5,7 @@ import model.TaskStatus;
 import java.util.Optional;
 import java.util.Scanner;
 
-public abstract class ArgsCommand<T> extends RepositoryCommand<T> {
+public abstract class ArgsCommand<T> extends RepositoryCallbackCommand<T> {
     protected final Scanner reader;
 
     public ArgsCommand(String[] args) {
