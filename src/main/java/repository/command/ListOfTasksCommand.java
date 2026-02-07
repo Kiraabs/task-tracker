@@ -3,6 +3,7 @@ package repository.command;
 import exception.RepositoryCommandException;
 import model.TaskModel;
 import repository.TaskRepository;
+import util.TasksPrinter;
 
 import java.util.List;
 
@@ -23,5 +24,10 @@ public class ListOfTasksCommand extends ArgsCommand<List<TaskModel>> {
                 throw new RepositoryCommandException("Статус команды не распознан");
             }
         }
+    }
+
+    @Override
+    protected void onComplete(List<TaskModel> tasks) {
+        TasksPrinter.printTasks(tasks);
     }
 }

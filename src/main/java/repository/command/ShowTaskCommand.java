@@ -5,6 +5,7 @@ import exception.TaskIdReadException;
 import exception.TaskNotFoundException;
 import model.TaskModel;
 import repository.TaskRepository;
+import util.TasksPrinter;
 
 public class ShowTaskCommand extends ArgsCommand<TaskModel> {
     public ShowTaskCommand(String[] args) {
@@ -26,5 +27,10 @@ public class ShowTaskCommand extends ArgsCommand<TaskModel> {
         else {
             throw new TaskIdReadException();
         }
+    }
+
+    @Override
+    protected void onComplete(TaskModel task) {
+        TasksPrinter.printTask(task);
     }
 }
