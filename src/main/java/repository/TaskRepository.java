@@ -76,17 +76,15 @@ public enum TaskRepository {
         return tasks.stream().filter(i -> i.getStatus() == status).toList();
     }
 
-    public boolean commit() {
+    public void commit() {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         try {
             RepositoryHelper.save(mapper.writeValueAsString(tasks));
-            return true;
         }
         catch (IOException ex) {
             System.out.println(ex.getMessage());
-            return false;
         }
     }
 
@@ -99,8 +97,6 @@ public enum TaskRepository {
                 indexer = tasks.getLast().getId();
             }
         }
-        catch (IOException ex) {
-            System.out.println(ex.getMessage());
-        }
+        catch (IOException _) { }
     }
 }
